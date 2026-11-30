@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hoja dominical — {{ fecha_larga }}</title>
+<style>
+{% include "estilo.css" %}
+{% include "interior.css" %}
+</style>
+</head>
+<body>
+{% if vista_previa %}
+<div class="aviso-vista">Vista previa · Comprueba las lecturas, los cantos y los horarios antes de imprimir.
+  {% if pdf_disponible %} <a href="/Hoja_Dominical.pdf">Abrir PDF generado</a>{% endif %}
+</div>
+{% endif %}
+<main>
+  <section class="pagina portada" aria-label="Portada y contraportada">
+    <div class="mitad contraportada">
+      <header class="cabecera">
+        <img src="assets/logo-original.webp" alt="Logo de la comunidad">
+        <div><strong>Hoja dominical {{ fecha_larga }}</strong><b>Comunidad Católica de Lengua Española en Regensburg</b></div>
+      </header>
+      <div class="escena">
+        <img class="lema" src="assets/lema-comunidad.webp" alt="Unidos por nuestra fe, nuestra lengua">
+        <h2>Próximos encuentros<br>{{ mes_encuentros }}</h2>
+        <div class="encuentros">
+          <img src="assets/encuentros.webp" alt="Adoración al Santísimo, misa, grupo de oración y grupo de jóvenes">
+          <div class="datos-encuentro adoracion"><b>{{ fecha_adoracion }}</b><b>12:00 Convivencia</b><b>16:00 Adoración</b><b>Iglesia Heiliger Geist</b></div>
+          <div class="datos-encuentro proxima-misa"><b>{{ fecha_proxima_misa }}</b><b>14:00 Confesiones</b><b>14:30 Rosario</b><b>15:00 Liturgia</b></div>
+          <div class="datos-encuentro oracion"><b>Todos los jueves</b><b>Online 20:30 h.</b><span>chat.whatsapp.com/<br>GyqX7iUX3lM2lPp8mPaLuC</span></div>
+          <div class="datos-encuentro jovenes"><b>{{ fecha_jovenes }}</b><b>19:30 h.</b><b>Blaue Stern-Gasse 9<br>Bocklage/Novoa</b></div>
+        </div>
+        <div class="pie-comunidad">
+          <img src="assets/pie-comunidad.webp" alt="Únete a nuestra comunidad">
+          <img class="qr" src="assets/qr.png" alt="QR de la comunidad de WhatsApp">
+          <b class="enlace-grupo">chat.whatsapp.com/<br>JcqSnTwfR0OAkEAzHGg822</b>
+        </div>
+      </div>
+    </div>
+    <div class="mitad derecha">
+      <header class="cabecera">
+        <img src="assets/logo-original.webp" alt="Logo de la comunidad">
+        <div><strong>Hoja dominical {{ fecha_larga }}</strong><b>Comunidad Católica de Lengua Española en Regensburg</b></div>
+      </header>
+      <div class="misa-imagen">
+        <img class="rótulo-misa" src="assets/cabecera-misa.webp" alt="Santa misa. Iglesia Heiliger Geist, Isarstraße 54, 93057 Regensburg">
+        <h1>{{ titulo_misa }}</h1>
+      </div>
+      <div class="solemnidad">
+        <img src="assets/corona-original.webp" alt="">
+        <div><strong>{{ solemnidad }}</strong><b>{{ cita_evangelio }}</b></div>
+      </div>
+      <img class="actividades-misa" src="assets/actividades-misa.webp" alt="Rosario, confesiones, Eucaristía, intenciones y convivio">
+      <img class="pie-portada" src="assets/pie-portada.webp" alt="Gracias por venir">
+    </div>
+  </section>
+  {% include "interior.html" %}
+</main>
+</body>
+</html>

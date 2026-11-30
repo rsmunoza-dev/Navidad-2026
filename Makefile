@@ -1,16 +1,22 @@
 PORT ?= 8000
 HOST ?= 127.0.0.1
+HOJA_PORT ?= 8001
+PYTHON ?= python3
 
-.PHONY: start stop help
+.PHONY: start stop preview-hoja help
 
 help:
 	@echo "make start            Serve the presentation at http://localhost:$(PORT)/"
 	@echo "make start PORT=3000  Use a different port"
 	@echo "make stop             Stop the running presentation server"
+	@echo "make preview-hoja     Preview the parish sheet at http://localhost:$(HOJA_PORT)/plantilla.html"
 
 start:
 	@command -v node >/dev/null || { echo "Node.js is required"; exit 1; }
 	@HOST=$(HOST) PORT=$(PORT) node scripts/serve.js
+
+preview-hoja:
+	@$(PYTHON) hoja-parroquial/vista_previa.py --host $(HOST) --port $(HOJA_PORT)
 
 stop:
 	@found=0; \

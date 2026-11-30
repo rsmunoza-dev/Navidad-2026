@@ -1,0 +1,79 @@
+{
+  "entrada": {
+    "bloque_original": "01",
+    "titulo": "Entrada",
+    "estrofas": [
+      "Tú reinarás, este es el grito\nQué ardiente exhala nuestra fe\nTú reinarás, oh Rey Bendito\nPues tú dijiste: ¡Reinaré!",
+      "coro: Reine Jesús por siempre\nReine su corazón\nEn nuestra patria, en nuestro suelo\nEs de María, la nación\nEn nuestra patria, en nuestro suelo\nEs de María, la nación",
+      "Tú reinarás, dulce esperanza\nQue al alma llena de placer\nHabrá por fin paz y bonanza\nFelicidad habrá doquier. Coro"
+    ]
+  },
+  "kyrie": {
+    "bloque_original": "01",
+    "titulo": "Kyrie",
+    "estrofas": [
+      "Señor oh ten piedad, piedad de mí\nSeñor oh ten piedad, ten piedad de mí\nCristo oh ten piedad, piedad de mí\nCristo oh ten piedad, ten piedad de mí\nSeñor oh ten piedad, piedad de mí\nSeñor oh ten piedad, ten piedad de mí"
+    ]
+  },
+  "gloria": {
+    "bloque_original": "01",
+    "titulo": "Gloria",
+    "estrofas": [
+      "coro: Gloria a Dios en el cielo,\ny en la tierra paz a los hombres que ama el Señor.\nPor tu inmensa gloria te alabamos,\nte bendecimos, te adoramos,\nte glorificamos, te damos gracias. coro",
+      "Señor Dios, Rey celestial,\nDios Padre todopoderoso.\nSeñor, Hijo único, Jesucristo.\nSeñor Dios, Cordero de Dios, Hijo del Padre.",
+      "coro tú que quitas el pecado del mundo,\nten piedad de nosotros;\ntú que quitas el pecado del mundo,\natiende nuestra súplica;\ntú que estás sentado a la derecha del Padre,\nten piedad de nosotros. coro",
+      "porque sólo tú eres Santo,\nsólo tú Señor, sólo tú Altísimo, Jesucristo,\ncon el Espíritu Santo en la gloria de Dios Padre.\nAmén."
+    ]
+  },
+  "aleluya": {
+    "bloque_original": "05",
+    "titulo": "Aleluya",
+    "estrofas": [
+      "/* Aleluya, Aleluya, Aleluya */"
+    ]
+  },
+  "ofertorio": {
+    "bloque_original": "07",
+    "titulo": "Ofertorio: Este pan y vino",
+    "estrofas": [
+      "ESTE PAN Y VINO, SEÑOR,\nSE TRANSFORMARÁN\nEN TU CUERPO Y SANGRE, SEÑOR,\nEN NUESTRO MANJAR",
+      "1.- Gracias al sol y al labrador,\nen el altar florecen hoy las espigas,\nlos racimos que presentamos a Dios.",
+      "2.- Lo que sembré con mi dolor,\nlo que pedí en mi oración\nHoy son frutos, son ofrendas\nque presentamos a Dios."
+    ]
+  },
+  "santo": {
+    "bloque_original": "07",
+    "titulo": "Santo",
+    "estrofas": [
+      "Santo, Santo, Santo es el Señor,\nDios del universo.\nLlenos están el cielo y la tierra\nde tu gloria, hosanna.\n/* Hosanna, hosanna, hosanna en el cielo. (x2) */\nBendito el que viene\nen nombre del Señor,\nhosanna en el cielo hosanna."
+    ]
+  },
+  "cordero": {
+    "bloque_original": "07",
+    "titulo": "Cordero de Dios",
+    "estrofas": [
+      "Cordero de Dios, que quitas el pecado del mundo,\nten piedad de nosotros, ten piedad de nosotros. (x2)\nCordero de Dios, que quitas el pecado del mundo,\nten piedad de nosotros y danos la paz."
+    ]
+  },
+  "comunion": {
+    "bloque_original": "08",
+    "titulo": "Comunión: Adorote (S. Tomás de Aquino)",
+    "estrofas": [
+      "Te adoro con devoción escondido Dios\nDe verdad estas aqui, oculto en el pan,\nSometo mi corazón,\na ti por completo,\nPues al contemplarte, cae rendido ante ti",
+      "Vista, tacto, gusto, se equivocan,\nBasta oír para creer con firmeza,\nCreo todo lo que ha dicho, el hijo de Dios,\nNada es más cierto que esta palabra, de verdad.",
+      "En la Cruz se escondía solo Divinidad,\nPero aquí también se esconde la humanidad\nPero confesando y creyendo ambas cosas,\nPido lo que el ladrón arrepentido.",
+      "No veo las llagas como las vio Tomás,\nMás como él te llamó: \"Dios mio\"\nHaz que siempre crea más en tí,\nQue espere más en tí y te ame más y más.",
+      "Memorial de la muerte del Señor,\nPan vivo que das vida al hombre!\nA mi alma concededle que viva de ti,\nY que siempre tu dulzura saboree.",
+      "Oh mi buen pelícano, tú Señor Jesús,\nA mí inmundo con tu sangre, límpiame,\nDe la que una sola gota puede liberar\nAl mundo entero de todos los crímenes",
+      "Oh Jesús a quien contemplo ahora, entre velos,\nLo que tanto yo ansío, cumple te lo ruego,\nQue al mirar tu rostro, cara a cara,\nSea por siempre yo feliz, viendo tu gloria. Amen"
+    ]
+  },
+  "salida": {
+    "bloque_original": "09",
+    "titulo": "Salida",
+    "estrofas": [
+      "“Christus vincit, Christus regnat,\nChristus Christus imperat”",
+      "“Cristo vence, Cristo reina,\nCristo Cristo impera”"
+    ]
+  }
+}

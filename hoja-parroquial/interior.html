@@ -1,0 +1,131 @@
+{#
+  Fragmento de la segunda hoja. Incluir interior.css una vez en el <head>.
+  Insertar como hermano de la primera hoja, no dentro de su panel.
+  El documento anfitrion debe usar body { margin: 0 } y base URL en esta
+  carpeta para resolver assets/. Pagina nombrada: no cambia la portada.
+  Contrato:
+    cantos_original: objeto cargado desde cantos-original.json.
+    lecturas: lista de {titulo, referencia}, en orden liturgico.
+    url_lecturas: URL HTTPS de la fuente de las referencias.
+    textos_lecturas: mapa de título a texto plano de la fuente.
+  Los textos variables se escapan incluso si el entorno no usa autoescape.
+  No se cargan archivos ni se descargan lecturas desde este fragmento.
+  El texto libre no se recorta: revisar la paginacion si se amplian los datos.
+#}
+{% macro canto(clave) -%}
+  {% set datos = cantos_original | default({}) %}
+  {% set pieza = datos.get(clave) %}
+  <section class="interior__canto" aria-labelledby="interior-canto-{{ clave | e }}">
+    {% if pieza %}
+      <h3 id="interior-canto-{{ clave | e }}">♪ {{ pieza.titulo | e }}</h3>
+      {% for estrofa in pieza.estrofas %}
+        <p class="interior__estrofa">{{ estrofa | forceescape }}</p>
+      {% endfor %}
+    {% else %}
+      <h3 id="interior-canto-{{ clave | e }}">{{ clave | capitalize | e }}</h3>
+      <p class="interior__aviso">Falta el canto «{{ clave | e }}».</p>
+    {% endif %}
+  </section>
+{%- endmacro %}
+{% macro lectura(bloque) -%}
+  {% set textos = textos_lecturas | default({}) %}
+  <section class="interior__lectura">
+    <h3>{{ bloque.titulo | e }}</h3>
+    <p class="interior__referencia">{{ bloque.referencia | e }}</p>
+    {% if textos.get(bloque.titulo) %}
+      <p class="interior__texto-lectura{% if bloque.titulo in ['Salmo', 'Primera lectura'] %} interior__texto-poetico{% endif %}">{{ textos[bloque.titulo] | forceescape }}</p>
+    {% else %}
+      <p class="interior__sin-texto">Referencia para la celebración. Texto no suministrado.</p>
+    {% endif %}
+  </section>
+{%- endmacro %}
+{% set lista_lecturas = lecturas | default([]) %}
+{% set fuente = url_lecturas | default('') %}
+<section class="interior" aria-label="Segunda hoja parroquial: liturgia de la Palabra y Eucaristía">
+  <div class="interior__mitad interior__mitad--palabra">
+    <header class="interior__cabecera">
+      <img class="interior__logo" src="assets/logo-original.webp"
+           alt="Comunidad Católica de Lengua Española de Regensburg">
+      <div class="interior__banda">
+        <h2>{{ solemnidad }} · <time datetime="{{ fecha }}">{{ fecha_larga }}</time></h2>
+        <p>Comunidad Católica de Lengua Española - Regensburg</p>
+      </div>
+    </header>
+    <div class="interior__columnas">
+      <div class="interior__columna">
+        {{ canto('entrada') }}
+        {{ canto('kyrie') }}
+        {{ canto('gloria') }}
+        {% if lista_lecturas %}
+          {{ lectura(lista_lecturas[0]) }}
+        {% endif %}
+      </div>
+      <div class="interior__columna">
+        <section class="interior__guia">
+          <h3>Liturgia de la Palabra</h3>
+          <p>Lecturas del {{ fecha_larga }}</p>
+          <p>Lecturas: Ciudad Redonda.</p>
+        </section>
+        {% if not lista_lecturas %}
+          <p class="interior__aviso">Lecturas pendientes: suministrar la lista de títulos y referencias de la misa que se celebrará.</p>
+        {% endif %}
+        {% set orden = namespace(aleluya=false) %}
+        {% for bloque in lista_lecturas[1:] %}
+          {% if 'evangelio' in bloque.titulo | lower and not orden.aleluya %}
+            {{ canto('aleluya') }}
+            {% set orden.aleluya = true %}
+          {% endif %}
+          {{ lectura(bloque) }}
+        {% endfor %}
+        {% if not orden.aleluya %}
+          {{ canto('aleluya') }}
+        {% endif %}
+        <aside class="interior__fuente" aria-label="Fuente de las lecturas">
+          <h3>Referencias y fuente</h3>
+          {% if fuente is string and fuente.startswith('https://') %}
+            <p><a href="{{ fuente | forceescape }}">Consultar las lecturas en la fuente</a></p>
+            <p class="interior__url">{{ fuente | forceescape }}</p>
+          {% else %}
+            <p class="interior__aviso">Fuente pendiente: suministrar url_lecturas como URL HTTPS.</p>
+          {% endif %}
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="interior__mitad interior__mitad--eucaristia">
+    <header class="interior__cabecera">
+      <img class="interior__logo" src="assets/logo-original.webp"
+           alt="Logo de la comunidad de Regensburg">
+      <div class="interior__banda">
+        <h2>Hoja dominical · Liturgia de la Palabra y Eucaristía</h2>
+        <p>Juntos, unidos por nuestra fe y nuestra lengua</p>
+      </div>
+    </header>
+    <div class="interior__columnas">
+      <div class="interior__columna">
+        {{ canto('ofertorio') }}
+        {{ canto('santo') }}
+        {{ canto('cordero') }}
+        <aside class="interior__reflexion">
+          <p class="interior__etiqueta">Del original (22 de noviembre)</p>
+          <h3>Para vivir el Evangelio</h3>
+          <p>Hoy celebramos a Jesucristo, Rey del Universo. Pero Jesús es un Rey diferente: no busca el poder ni las riquezas, sino que reina desde el amor, la humildad y el servicio. Reconocerlo como nuestro Rey significa dejar que sus enseñanzas guíen nuestras decisiones y nuestra forma de vivir.</p>
+          <p>Para esta semana: ¿Cómo puedo dejar que Jesús reine en mi corazón y guíe mis decisiones cada día?</p>
+        </aside>
+      </div>
+      <div class="interior__columna">
+        {{ canto('comunion') }}
+        {{ canto('salida') }}
+      </div>
+    </div>
+    <figure class="interior__tira">
+      <figcaption>
+        <span class="interior__etiqueta">Del original (22 de noviembre)</span>
+        <h3>El Evangelio según Jesús Niño</h3>
+      </figcaption>
+      <img src="assets/evangelio-original.webp"
+           alt="Tira del original: Jesús enseña a compartir comida y bebida, acoger al forastero y ayudar a quien lo necesita; lo que hacemos a los demás se lo hacemos a Él.">
+      <p>Comparte con quien lo necesite, acompaña a quien esté solo y ayuda a quien tenga dificultades. Jesús nos enseña que cada vez que hacemos el bien a los demás, también se lo hacemos a Él».</p>
+    </figure>
+  </div>
+</section>

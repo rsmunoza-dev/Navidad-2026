@@ -1,0 +1,52 @@
+name: Generar PDF desde Formulario
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  crear-hoja:
+    if: contains(github.event.issue.labels.*.name, 'generar-pdf')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer respuestas del formulario
+        id: parse
+        uses: stefanzweifel/issue-parser@v3
+        with:
+          template-path: .github/ISSUE_TEMPLATE/nueva-hoja.yml
+
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0
+          pip install pyyaml jinja2 weasyprint requests beautifulsoup4
+
+      - name: Ejecutar script Python
+        env:
+          DATOS_FORMULARIO: ${{ steps.parse.outputs.jsonString }}
+        run: python generar.py
+
+      - name: Guardar PDF en el repositorio
+        run: |
+          mkdir -p publicados
+          mv Hoja_Dominical.pdf publicados/Hoja_Dominical.pdf
+          git config user.name "GitHub Bot"
+          git config user.email "bot@github.com"
+          git add publicados/Hoja_Dominical.pdf
+          git commit -m "Nueva hoja dominical"
+          git push
+
+      - name: Dejar enlace de descarga en el formulario
+        uses: peter-evans/create-or-update-comment@v4
+        with:
+          issue-number: ${{ github.event.issue.number }}
+          body: |
+            ✅ **¡La hoja parroquial está lista!**
+            👉 [Haz clic aquí para ver y descargar el PDF](../blob/main/publicados/Hoja_Dominical.pdf)
+

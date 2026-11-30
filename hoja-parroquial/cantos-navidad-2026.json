@@ -1,0 +1,57 @@
+{
+  "entrada": {
+    "titulo": "Entrada: Venid, fieles todos (Adeste fideles)",
+    "estrofas": [
+      "Venid fieles todos, entonando himnos,\nvenid jubilosos a Belén venid,\nhoy ha nacido el rey de los cielos.\nVenid y adoremos, venid y adoremos,\nVenid y adoremos al hijo de Dios.",
+      "Venid fieles todos, a Belén marchemos,\ngozosos, triunfantes y llenos de amor,\nCristo ha nacido, Cristo rey divino.\nVenid y adoremos, venid y adoremos,\nVenid y adoremos al hijo de Dios.",
+      "Al que es del eterno esplendor visible,\nveréis hecho niño, en Belén sufrir.\nSufre y llora, por amor al hombre.\nVenid y adoremos, venid y adoremos,\nVenid y adoremos al hijo de Dios."
+    ]
+  },
+  "kyrie": {
+    "titulo": "Ten piedad",
+    "estrofas": [
+      "Señor oh ten piedad, piedad de mí\nSeñor oh ten piedad, ten piedad de mí\nCristo oh ten piedad, piedad de mí\nCristo oh ten piedad, ten piedad de mí\nSeñor oh ten piedad, piedad de mí\nSeñor oh ten piedad, ten piedad de mí"
+    ]
+  },
+  "gloria": {
+    "titulo": "Gloria Andino",
+    "estrofas": [
+      "Solista (s): Gloria a Dios en el cielo, y en la tierra paz\npueblo (p): Gloria a Dios en el cielo, y en la tierra paz\ns: Paz a los hombres, que ama el señor\np: Paz a los hombres, que ama el señor\ns: Por tu inmensa gloria, p: te alabamos\ns: Te bendecimos, p: te adoramos\ns: Te glorificamos, p: te damos gracias\ns: Señor, Dios rey celestial, Dios Padre todo poderoso\nSeñor, hijo único Jesucristo, Señor Dios cordero de Dios\nHijo del Padre\ns: Tu que quitas el pecado del mundo, p: ten piedad de nosotros\ns: Tu que quitas el pecado del mundo, p: Atiende nuestras súplicas\ns: Tu que estas a la derecha del Padre\np: Ten piedad de nosotros\ns: Gloria a Dios en el cielo, y en la tierra paz\np: Gloria a Dios en el cielo, y en la tierra paz\ns: Paz a los hombres, que ama el señor\np: Paz a los hombres, que ama el señor\ns: Porque solo tú, p: solo tú eres santo\ns: Solo tu señor, p: señor tú solo\ns: tú altísimo, p: señor Jesucristo\ns: Con el Espíritu Santo, en la gloria de Dios Padre\ntodos: Amén"
+    ]
+  },
+  "aleluya": {
+    "titulo": "Aleluya",
+    "estrofas": ["Aleluya, aleluya, aleluya, aleluya (4 veces)"]
+  },
+  "ofertorio": {
+    "titulo": "Ofertorio: En su mesa hay amor",
+    "estrofas": [
+      "El señor nos ha reunido junto a el\nEl señor nos ha invitado a estar con el\nEn su mesa hay amor\nLa promesa del perdón\ny en el vino y pan su corazón (bis)",
+      "cuando, señor, tu voz\nllega en silencio a mi\ny mis hermanos me hablan de ti\nse que a mi lado estas\nte sientas junto a mi\nacoges mi vida y mi oración",
+      "El señor nos ha reunido junto a el\nEl señor nos ha invitado a estar con el\nEn su mesa hay amor\nLa promesa del perdón\ny en el vino y pan su corazón (bis)"
+    ]
+  },
+  "santo": {
+    "titulo": "Santo",
+    "estrofas": ["Santo, Santo, Santo es el Señor,\nDios del universo.\nLlenos están el cielo y la tierra\nde tu gloria, hosanna.\nHosanna, hosanna, hosanna en el cielo. (x2)\nBendito el que viene\nen nombre del Señor,\nhosanna en el cielo hosanna."]
+  },
+  "cordero": {
+    "titulo": "Cordero de Dios",
+    "estrofas": ["/Cordero de Dios que quitas el pecado del mundo\nTen piedad de nosotros, ten piedad de nosotros/ (bis)\nCordero de Dios que quitas el pecado del mundo\nTen piedad de nosotros y danos la paz."]
+  },
+  "comunion": {
+    "titulo": "Comunión",
+    "estrofas": [
+      "Ya no eres pan y vino\nAhora que eres cuerpo y sangre vives en mi\nY de rodillas yo caigo al contemplar tu bondad\n¿Cómo no te voy adorar?\nMientras te pierdes en mis labios\nTu gracia va inundando todo mi corazón\nPor esa paz que llena de alegría mi ser\n¿Cómo no te voy adorar?\nSeñor Jesús, mi Salvador\nAmor eterno, amor divino\nYa no falta nada, lo tengo todo\nTe tengo a ti",
+      "Dueño y Rey del universo\n¿Cómo puede ser posible que busques mi amor?\nTú tan grande y yo pequeño y te fijas en mí\n¿Cómo no te voy adorar?\nDe rodillas yo te pido\nQue el día cuando Tú me llames sea como hoy\nPara mirarte a los ojos y poderte decir\n¿Cómo no te voy adorar?\nSeñor Jesús, mi Salvador\nAmor eterno, amor divino\nYa no falta nada, lo tengo todo\nTe tengo a ti\nYa no falta nada, lo tengo todo\nTe tengo a ti"
+    ]
+  },
+  "salida": {
+    "titulo": "Salida: Veinticinco de diciembre",
+    "estrofas": [
+      "Veinticinco de diciembre\nFum, fum, fum\nVeinticinco de diciembre\nFum, fum, fum\n/Un niñito muy bonito\nHa nacido en un portal\nCon su carita de rosa\nParece una flor hermosa\nFum, fum, fum/ bis",
+      "Venid, venid, pastorcillos\nFum, fum, fum\nVenid, venid, pastorcillos\nFum, fum, fum\n/Venid con la pandereta\nY castañuelas al portal\nAdorad al rey del cielo\nQue ha aparecido en el suelo\nFum, fum, fum /(BIS)",
+      "Desde el cielo, está mirando\nFum, fum, fum\nDesde el cielo, está mirando\nFum, fum, fum\n/A la Tierra rutilante, que relumbra con su luz\nY a la paz del firmamento, celebrando el nacimiento de Jesús/ bis"
+    ]
+  }
+}

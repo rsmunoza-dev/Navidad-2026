@@ -1,0 +1,41 @@
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #063368; font-family: "DejaVu Sans", Arial, sans-serif; }
+.pagina { position: relative; width: 297mm; height: 210mm; background: white; overflow: hidden; break-after: page; page-break-after: always; }
+.pagina:last-child { break-after: auto; page-break-after: auto; }
+.mitad { position: absolute; top: 0; width: 142mm; height: 210mm; }
+.contraportada { left: 2mm; }
+.derecha { right: 2mm; }
+.cabecera { height: 20mm; display: flex; align-items: flex-start; gap: 2mm; }
+.cabecera img { width: 17mm; height: 19mm; object-fit: contain; }
+.cabecera div { margin-top: 3mm; flex: 1; height: 16mm; border-top: 3mm solid #ffbd00; background: #e0edf7; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 1mm; }
+.cabecera strong { font-size: 9pt; }
+.cabecera b { font-size: 7.3pt; }
+.escena { position: absolute; top: 20mm; bottom: 1mm; width: 100%; background: url("assets/fondo-navidad.webp") center / 100% 100% no-repeat; }
+.lema { position: absolute; right: 3mm; top: 3mm; width: 53mm; }
+.escena h2 { position: absolute; top: 26mm; left: 38mm; right: 4mm; margin: 0; text-align: center; font-size: 18pt; line-height: 1.25; }
+.encuentros { position: absolute; top: 46mm; left: 6mm; width: 119mm; height: 112mm; }
+.encuentros > img { width: 100%; height: 100%; }
+.datos-encuentro { position: absolute; left: 60%; width: 39%; color: #101010; font-size: 9pt; line-height: 1.25; }
+.datos-encuentro b, .datos-encuentro span { display: block; }
+.datos-encuentro span { font-size: 6.3pt; }
+.adoracion { top: 6.5%; }
+.proxima-misa { top: 27%; }
+.oracion { top: 51%; }
+.jovenes { top: 76%; }
+.pie-comunidad { position: absolute; bottom: 0; left: 0; width: 100%; }
+.pie-comunidad > img:first-child { width: 100%; display: block; }
+.pie-comunidad .qr { position: absolute; left: 40%; top: 40%; width: 15%; }
+.enlace-grupo { position: absolute; left: 58%; top: 64%; width: 40%; text-align: center; color: #111; font-size: 7pt; }
+.misa-imagen { position: absolute; top: 20mm; width: 100%; height: 87mm; background: url("assets/portada-eucaristia.webp") center / 100% 100% no-repeat; }
+.rótulo-misa { position: absolute; left: 2mm; top: 2mm; width: 95mm; }
+.misa-imagen h1 { position: absolute; top: 13mm; left: 7mm; margin: 0; font-size: 19pt; line-height: 1.1; font-weight: 500; }
+.solemnidad { position: absolute; top: 96mm; right: 0; width: 132mm; height: 19mm; display: flex; gap: 2mm; color: #17491c; }
+.solemnidad img { height: 19mm; width: 21mm; object-fit: contain; border: 0.6mm solid #b5b5b5; background: #eff5ed; }
+.solemnidad div { flex: 1; background: #eff5ed; border: 0.6mm solid #b5b5b5; padding: 2mm; display: flex; flex-direction: column; justify-content: space-between; font-size: 8pt; }
+.solemnidad strong { font-size: 9pt; }
+.actividades-misa { position: absolute; top: 117mm; width: 100%; }
+.pie-portada { position: absolute; bottom: 1mm; width: 100%; }
+.aviso-vista { padding: 10px; text-align: center; background: #fff3cd; font: 14px sans-serif; }
+@media screen { .pagina { margin: 0 auto; } }
+@media print { .aviso-vista { display: none; } }

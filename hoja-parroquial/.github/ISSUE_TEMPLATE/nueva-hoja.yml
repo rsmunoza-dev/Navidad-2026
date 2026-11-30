@@ -1,0 +1,99 @@
+name: Nueva Hoja Dominical
+description: Rellena los datos de la semana para generar el PDF automáticamente.
+title: "Hoja Dominical - [Escribe la fecha]"
+labels: ["generar-pdf"]
+
+body:
+  - type: input
+    id: fecha_domingo
+    attributes:
+      label: Fecha del Domingo (AAAA-MM-DD)
+      description: Sirve para descargar las lecturas exactas de Ciudad Redonda.
+      placeholder: "2026-11-29"
+    validations:
+      required: true
+
+  - type: input
+    id: titulo_misa
+    attributes:
+      label: Título de la Misa
+      placeholder: "Domingo 29 de noviembre"
+    validations:
+      required: true
+
+  - type: input
+    id: solemnidad
+    attributes:
+      label: Solemnidad o Domingo Litúrgico
+      placeholder: "I DOMINGO DE ADVIENTO"
+    validations:
+      required: true
+
+  - type: input
+    id: cita_evangelio
+    attributes:
+      label: Frase destacada del Evangelio
+      placeholder: "«Estad en vela, porque no sabéis qué día vendrá vuestro Señor» (Mt 24, 42)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: canto_entrada
+    attributes:
+      label: Canto de Entrada
+      options:
+        - pescador-de-hombres
+    validations:
+      required: true
+
+  - type: dropdown
+    id: canto_ofertorio
+    attributes:
+      label: Canto de Ofertorio
+      options:
+        - pescador-de-hombres
+    validations:
+      required: true
+
+  - type: dropdown
+    id: canto_comunion
+    attributes:
+      label: Canto de Comunión
+      options:
+        - pescador-de-hombres
+    validations:
+      required: true
+
+  - type: dropdown
+    id: canto_salida
+    attributes:
+      label: Canto de Salida
+      options:
+        - pescador-de-hombres
+    validations:
+      required: true
+
+  - type: textarea
+    id: caricatura
+    attributes:
+      label: Imagen de la caricatura
+      description: Arrastra aquí la imagen desde tu computadora o galería del celular.
+    validations:
+      required: true
+
+  - type: input
+    id: fecha_adoracion
+    attributes:
+      label: Próxima Adoración al Santísimo (Fecha)
+      placeholder: "05.12.2026"
+    validations:
+      required: false
+
+  - type: input
+    id: fecha_jovenes
+    attributes:
+      label: Próximo Grupo de Jóvenes (Fecha)
+      placeholder: "02.12.2026"
+    validations:
+      required: false
+

@@ -1,0 +1,251 @@
+/* Incluir en el head del documento anfitrion, despues de sus estilos generales. */
+@page interior-parroquial {
+  size: A4 landscape;
+  margin: 4mm;
+}
+
+.interior,
+.interior * {
+  box-sizing: border-box;
+}
+
+.interior {
+  --interior-azul: #214f70;
+  --interior-amarillo: #ffc400;
+  display: flex;
+  align-items: stretch;
+  gap: 7mm;
+  width: 289mm;
+  height: 202mm;
+  min-height: 202mm;
+  margin: 0 auto;
+  padding: 0;
+  background: #fff;
+  color: #202020;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 6pt;
+  line-height: 1.04;
+  page: interior-parroquial;
+  break-before: page;
+  page-break-before: always;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.interior h2,
+.interior h3,
+.interior p,
+.interior figure {
+  margin: 0;
+  padding: 0;
+}
+
+.interior .interior__mitad {
+  display: block;
+  flex: 0 0 141mm;
+  width: 141mm;
+  min-width: 0;
+}
+
+.interior .interior__cabecera {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 2mm;
+  margin-bottom: 2mm;
+  break-inside: avoid;
+}
+
+.interior .interior__logo {
+  display: block;
+  flex: 0 0 17mm;
+  width: 17mm;
+  height: 16mm;
+  object-fit: contain;
+}
+
+.interior .interior__banda {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 1.5mm 1mm;
+  border-top: 3mm solid var(--interior-amarillo);
+  background: #deebf5;
+  color: var(--interior-azul);
+  text-align: center;
+}
+
+.interior .interior__banda h2 {
+  font-size: 9pt;
+  font-weight: 700;
+  line-height: 1.18;
+  text-transform: uppercase;
+}
+
+.interior .interior__banda p {
+  margin-top: 1.5mm;
+  font-size: 8pt;
+  font-weight: 700;
+}
+
+.interior .interior__columnas {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  gap: 4mm;
+}
+
+.interior .interior__columna {
+  flex: 0 0 68.5mm;
+  width: 68.5mm;
+  min-width: 0;
+}
+
+.interior h3 {
+  margin-bottom: 0.3mm;
+  color: var(--interior-azul);
+  font-size: 7pt;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.interior .interior__canto {
+  margin-bottom: 0.5mm;
+}
+
+.interior .interior__canto h3 {
+  padding-bottom: 0.6mm;
+  border-bottom: 0.5mm solid var(--interior-amarillo);
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+.interior .interior__estrofa {
+  margin-bottom: 0.4mm;
+  white-space: pre-line;
+  break-inside: avoid;
+}
+
+.interior .interior__lectura,
+.interior .interior__guia {
+  margin-bottom: 0.5mm;
+  padding: 0.5mm;
+  background: #dedede;
+}
+
+.interior .interior__lectura h3,
+.interior .interior__guia h3,
+.interior .interior__reflexion h3 {
+  text-transform: uppercase;
+  break-after: avoid;
+}
+
+.interior .interior__referencia {
+  margin-bottom: 1mm;
+  font-weight: 700;
+}
+
+.interior .interior__texto-lectura {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.interior .interior__texto-poetico {
+  white-space: pre-line;
+}
+
+.interior .interior__guia {
+  display: none;
+}
+.interior .interior__sin-texto,
+.interior .interior__nota {
+  font-style: italic;
+}
+
+.interior .interior__guia p + p {
+  margin-top: 1.5mm;
+}
+
+.interior .interior__fuente {
+  margin: 0.4mm 0;
+  padding-top: 0.4mm;
+  border-top: 0.5mm solid var(--interior-azul);
+}
+
+.interior a {
+  color: var(--interior-azul);
+  text-decoration: underline;
+}
+
+.interior .interior__url {
+  margin-top: 1mm;
+  overflow-wrap: anywhere;
+}
+
+.interior .interior__aviso {
+  padding: 1mm;
+  border-left: 0.8mm solid var(--interior-amarillo);
+  font-weight: 700;
+}
+
+.interior .interior__reflexion {
+  padding: 1.5mm;
+  background: #ffe17b;
+  break-inside: avoid;
+}
+
+.interior .interior__reflexion p + p {
+  margin-top: 1.5mm;
+}
+
+.interior .interior__etiqueta {
+  display: block;
+  margin-bottom: 1mm;
+  color: var(--interior-azul);
+  font-size: 7pt;
+  font-weight: 700;
+}
+
+.interior .interior__tira {
+  margin-top: 1.5mm;
+  padding-top: 1.5mm;
+  border-top: 0.7mm solid var(--interior-azul);
+  break-inside: avoid;
+}
+
+.interior .interior__tira img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.interior .interior__tira figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.interior .interior__tira > p {
+  margin-top: 1.5mm;
+  color: var(--interior-azul);
+  font-size: 6pt;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+@media screen {
+  .interior {
+    margin: 6mm auto;
+    outline: 1px solid #d5dce1;
+  }
+}
+
+@media print {
+  .interior {
+    margin: 0;
+  }
+}

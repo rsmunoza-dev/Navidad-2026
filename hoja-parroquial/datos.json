@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-25",
+  "archivo_cantos": "cantos-navidad-2026.json",
+  "solemnidad": "NATIVIDAD DEL SEÑOR",
+  "cita_evangelio": "Misa del día · Evangelio según san Juan 1, 1-18",
+  "mes_encuentros": "Enero 2027",
+  "fecha_adoracion": "09.01.2027",
+  "fecha_proxima_misa": "30.01.2027",
+  "fecha_jovenes": "13.01.2027",
+  "url_lecturas": "https://www.ciudadredonda.org/events/lecturas-del-la-natividad-del-senor-2_2026-12-25/",
+  "fecha_referencias": "2026-12-25",
+  "lecturas": [
+    {
+      "titulo": "Primera lectura",
+      "referencia": "Lectura del libro de Isaías (52,7-10):"
+    },
+    {
+      "titulo": "Salmo",
+      "referencia": "Sal 97,1.2-3ab.3cd-4.5-6"
+    },
+    {
+      "titulo": "Segunda lectura",
+      "referencia": "Lectura de la carta a los Hebreos (1,1-6):"
+    },
+    {
+      "titulo": "Evangelio",
+      "referencia": "Lectura del santo evangelio según san Juan (1,1-18):"
+    }
+  ],
+  "textos_lecturas": {
+    "Primera lectura": "¡QUÉ hermosos son sobre los montes\nlos pies del mensajero que proclama la paz,\nque anuncia la buena noticia,\nque pregona la justicia,\nque dice a Sión: «¡Tu Dios reina!».\nEscucha: tus vigías gritan, cantan a coro,\nporque ven cara a cara al Señor,\nque vuelve a Sión.\nRomped a cantar a coro,\nruinas de Jerusalén,\nporque el Señor ha consolado a su pueblo,\nha rescatado a Jerusalén.\nHa descubierto el Señor su santo brazo\na los ojos de todas las naciones,\ny verán los confines de la tierra\nla salvación de nuestro Dios.\n\nPalabra de Dios",
+    "Salmo": "R/. Los confines de la tierra han contemplado la salvación de nuestro Dios.\n\nV/. Cantad al Señor un cántico nuevo,\nporque ha hecho maravillas.\nSu diestra le ha dado la victoria,\nsu santo brazo. R/.\n\nV/. El Señor da a conocer su salvación,\nrevela a las naciones su justicia.\nSe acordó de su misericordia y su fidelidad\nen favor de la casa de Israel. R/.\n\nV/. Los confines de la tierra han contemplado\nla salvación de nuestro Dios.\nAclama al Señor, tierra entera;\ngritad, vitoread, tocad. R/.\n\nV/. Tañed la cítara para el Señor,\nsuenen los instrumentos:\ncon clarines y al son de trompetas,\naclamad al Rey y Señor. R/.",
+    "Segunda lectura": "EN muchas ocasiones y de muchas maneras habló Dios antiguamente a los padres por los profetas.\nEn esta etapa final, nos ha hablado por el Hijo, al que ha nombrado heredero de todo, y por medio del cual ha realizado los siglos.\nÉl es reflejo de su gloria, impronta de su ser. Él sostiene el universo con su palabra poderosa. Y, habiendo realizado la purificación de los pecados, está sentado a la derecha de la Majestad en las alturas; tanto más encumbrado sobre los ángeles, cuanto más sublime es el nombre que ha heredado.\nPues, ¿a qué ángel dijo jamás: «Hijo mío eres tú, yo te he engendrado hoy»; y en otro lugar: «Yo seré para él un padre, y el será para mi un hijo»?\nAsimismo, cuando introduce en el mundo al primogénito, dice: «Adórenlo todos los ángeles de Dios».\n\nPalabra de Dios",
+    "Evangelio": "EN el principio existía el Verbo, y el Verbo estaba junto a Dios, y el Verbo era Dios.\nÉl estaba en el principio junto a Dios.\nPor medio de él se hizo todo, y sin él no se hizo nada de cuanto se ha hecho.\nEn él estaba la vida, y la vida era la luz de los hombres.\nY la luz brilla en la tiniebla, y la tiniebla no lo recibió.\nSurgió un hombre enviado por Dios, que se llamaba Juan: éste venía como testigo, para dar testimonio de la luz, para que todos creyeran por medio d él.\nNo era él la luz, sino el que daba testimonio de la luz.\nEl Verbo era la luz verdadera, que alumbra a todo hombre, viniendo al mundo.\nEn el mundo estaba; el mundo se hizo por medio de él, y el mundo no lo conoció.\nVino a su casa, y los suyos no lo recibieron.\nPero a cuantos lo recibieron, les dio poder de ser hijos de Dios, a los que creen en su nombre.\nEstos no han nacido de sangre, ni de deseo de carne,\nni de deseo de varón, sino que han nacido de Dios.\nY el Verbo se hizo carne y habitó entre nosotros, y hemos contemplado su gloria: gloria como del Unigénito del Padre, lleno de gracia y de verdad.\nJuan da testimonio de él y grita diciendo:\n«Este es de quien dije: el que viene detrás de mí se ha puesto delante de mí, porque existía antes que yo».\nPues de su plenitud todos hemos recibido, gracia tras gracia.\nPorque la ley se dio por medio de Moisés, la gracia y la verdad nos ha llegado por medio de Jesucristo.\nA Dios nadie lo ha visto jamás: Dios Unigénito, que está en el seno del Padre, es quien lo ha dado a conocer.\n\nPalabra del Señor"
+  }
+}

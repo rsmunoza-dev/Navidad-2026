@@ -1,0 +1,45 @@
+name: Actualizar Menú de Canciones
+
+on:
+  push:
+    paths:
+      - 'canciones/**'
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Actualizar listas en el formulario
+        run: |
+          python3 -c '
+          import os, yaml
+
+          canciones = sorted([f[:-4] for f in os.listdir("canciones") if f.endswith(".txt")])
+          if not canciones:
+              canciones = ["sin-canciones"]
+
+          ruta = ".github/ISSUE_TEMPLATE/nueva-hoja.yml"
+          with open(ruta, "r", encoding="utf-8") as f:
+              form = yaml.safe_load(f)
+
+          for campo in form["body"]:
+              if campo.get("type") == "dropdown":
+                  campo["attributes"]["options"] = canciones
+
+          with open(ruta, "w", encoding="utf-8") as f:
+              yaml.dump(form, f, allow_unicode=True, sort_keys=False)
+          '
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "GitHub Bot"
+          git config user.email "bot@github.com"
+          git add .github/ISSUE_TEMPLATE/nueva-hoja.yml
+          git commit -m "Actualizado menú de canciones" || exit 0
+          git push
+
