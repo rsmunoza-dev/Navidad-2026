@@ -1,15 +1,20 @@
 import json
+import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
+from urllib.error import HTTPError
+from urllib.request import urlopen
 
 from weasyprint import HTML
 from weasyprint.formatting_structure.boxes import TextBox
 
 from actualizar_referencias import actualizar_datos, extraer_lecturas
-from generar import validar_paginas
+from generar import html_autonomo, main, validar_paginas
 from hoja import ROOT, cargar_datos, renderizar
+from vista_previa import Handler, ThreadingHTTPServer
 
 
 class HojaTest(unittest.TestCase):
@@ -40,6 +45,12 @@ class HojaTest(unittest.TestCase):
         self.datos["url_lecturas"] = self.datos["url_lecturas"].replace("2026-12-25", "2026-12-27")
         self.escribir()
         with self.assertRaisesRegex(ValueError, "URL"):
+            cargar_datos(self.path)
+
+    def test_rechaza_fecha_sin_guiones(self):
+        self.datos["fecha"] = "20261225"
+        self.escribir()
+        with self.assertRaisesRegex(ValueError, "AAAA-MM-DD"):
             cargar_datos(self.path)
 
     def test_escapa_texto_en_plantilla(self):
@@ -125,6 +136,81 @@ class HojaTest(unittest.TestCase):
         for pagina in documento.pages:
             comprobar(pagina._page_box)
         self.assertEqual(len(comparadas), 4)
+
+    def test_html_historico_incorpora_imagenes_y_fondos(self):
+        html = html_autonomo(renderizar())
+        self.assertIn('src="data:image/', html)
+        self.assertIn('url("data:image/', html)
+        self.assertNotIn('src="assets/', html)
+        self.assertNotIn('url("assets/', html)
+
+    def test_historico_sobrescribe_solo_la_fecha_seleccionada(self):
+        self.escribir()
+        historial = Path(self.tmp.name) / "historico"
+        salida = Path(self.tmp.name) / "ultimo.pdf"
+        documento = Mock()
+        documento.write_pdf.return_value = b"%PDF-primero"
+        html = '<img src="assets/qr.png"><style>p{background:url("assets/qr.png")}</style>'
+        with patch("generar.HISTORICO", historial), \
+             patch("generar.actualizar_datos", side_effect=lambda datos, url: datos), \
+             patch("generar.renderizar", return_value=html), \
+             patch("generar.HTML") as pdf, patch("generar.validar_paginas"), \
+             patch.object(sys, "argv", ["generar.py", "--datos", str(self.path), "--salida", str(salida)]):
+            pdf.return_value.render.return_value = documento
+            main()
+            primero = historial / "2026-12-25"
+            self.assertEqual((primero / "hoja.pdf").read_bytes(), b"%PDF-primero")
+            contenido_html = (primero / "hoja.html").read_text(encoding="utf-8")
+            self.assertNotIn("assets/qr.png", contenido_html)
+
+            self.datos["fecha"] = "2026-12-27"
+            self.datos["fecha_referencias"] = "2026-12-27"
+            self.datos["url_lecturas"] = self.datos["url_lecturas"].replace("2026-12-25", "2026-12-27")
+            self.escribir()
+            documento.write_pdf.return_value = b"%PDF-segundo"
+            main()
+            segundo = historial / "2026-12-27"
+            self.assertEqual((primero / "hoja.pdf").read_bytes(), b"%PDF-primero")
+            self.assertEqual((segundo / "hoja.pdf").read_bytes(), b"%PDF-segundo")
+
+            documento.write_pdf.return_value = b"%PDF-actualizado"
+            main()
+            self.assertEqual((primero / "hoja.pdf").read_bytes(), b"%PDF-primero")
+            self.assertEqual((segundo / "hoja.pdf").read_bytes(), b"%PDF-actualizado")
+            self.assertEqual(salida.read_bytes(), b"%PDF-actualizado")
+
+            with patch("generar.validar_paginas", side_effect=ValueError("No cabe")):
+                with self.assertRaisesRegex(ValueError, "No cabe"):
+                    main()
+            self.assertEqual((segundo / "hoja.pdf").read_bytes(), b"%PDF-actualizado")
+            self.assertTrue((segundo / "hoja.html").is_file())
+
+    def test_servidor_publica_solo_archivos_historicos_validos(self):
+        root = Path(self.tmp.name)
+        carpeta = root / "historico" / "2026-12-25"
+        carpeta.mkdir(parents=True)
+        (carpeta / "hoja.html").write_text("<p>Archivo histórico</p>", encoding="utf-8")
+        (carpeta / "hoja.pdf").write_bytes(b"%PDF-prueba")
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            with patch("vista_previa.ROOT", root):
+                base = f"http://127.0.0.1:{server.server_port}"
+                with urlopen(base + "/historico/2026-12-25/hoja.html") as respuesta:
+                    self.assertIn("Archivo histórico", respuesta.read().decode())
+                    self.assertTrue(respuesta.headers["Content-Type"].startswith("text/html"))
+                with urlopen(base + "/historico/2026-12-25/hoja.pdf") as respuesta:
+                    self.assertEqual(respuesta.read(), b"%PDF-prueba")
+                for ruta in ("/historico/2026-02-30/hoja.pdf", "/historico/2026-12-25/otro.pdf",
+                             "/historico/2026-12-25/..%2F..%2Fdatos.json"):
+                    with self.assertRaises(HTTPError) as error:
+                        urlopen(base + ruta)
+                    self.assertEqual(error.exception.code, 404)
+        finally:
+            server.shutdown()
+            thread.join()
+            server.server_close()
 
 
 if __name__ == "__main__":

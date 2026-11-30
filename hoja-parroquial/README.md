@@ -23,7 +23,9 @@ La vista está en <http://127.0.0.1:8001/plantilla.html>; detener el servidor co
 .venv/bin/python hoja-parroquial/generar.py
 ```
 
-El resultado es `hoja-parroquial/Hoja_Dominical.pdf`. Puedes indicar `--datos ruta.json` y `--salida ruta.pdf`. Tras cambiar los datos o la plantilla vuelve a generar el PDF: el enlace de la vista previa sirve el último archivo generado, no lo actualiza automáticamente. Antes de imprimir, comprueba los horarios, la legibilidad y el corte de papel.
+Cada generación guarda una copia histórica en `hoja-parroquial/historico/AAAA-MM-DD/hoja.html` y `hoja-parroquial/historico/AAAA-MM-DD/hoja.pdf`, utilizando la fecha de la misa. Si vuelves a generar la misma fecha, se sustituyen ambos archivos; las demás fechas permanecen intactas. El HTML guarda sus estilos e imágenes integrados para conservar el diseño aunque cambie la plantilla. Estas copias no están ignoradas por Git: añádelas al próximo commit para conservarlas en el repositorio.
+
+La vista previa enlaza los archivos históricos de la fecha actual; también están disponibles en `http://127.0.0.1:8001/historico/AAAA-MM-DD/hoja.html` y `.../hoja.pdf`. Se sigue escribiendo el PDF más reciente en `hoja-parroquial/Hoja_Dominical.pdf`, que está ignorado por Git. Puedes indicar `--datos ruta.json` y `--salida ruta.pdf`; el histórico se guarda igualmente. Tras cambiar los datos o la plantilla vuelve a generar el PDF: los enlaces sirven los archivos de la última generación, no se actualizan automáticamente. Antes de imprimir, comprueba los horarios, la legibilidad y el corte de papel.
 
 ## Personalización
 

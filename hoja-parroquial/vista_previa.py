@@ -2,6 +2,8 @@
 """Servir localmente la misma plantilla y datos usados para el PDF."""
 
 import argparse
+import re
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -26,6 +28,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404, "Genera primero el PDF")
                 return
             content_type = "application/pdf"
+        elif match := re.fullmatch(r"/historico/(\d{4}-\d{2}-\d{2})/(hoja\.html|hoja\.pdf)", path):
+            try:
+                fecha = date.fromisoformat(match[1])
+                if fecha.isoformat() != match[1]:
+                    raise ValueError("Fecha no válida")
+                body = (ROOT / "historico" / match[1] / match[2]).read_bytes()
+            except (ValueError, FileNotFoundError):
+                self.send_error(404)
+                return
+            content_type = "application/pdf" if match[2].endswith(".pdf") else "text/html; charset=utf-8"
         elif path.startswith("/assets/") and Path(path).name == path.removeprefix("/assets/"):
             image = ROOT / path.lstrip("/")
             if image.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):

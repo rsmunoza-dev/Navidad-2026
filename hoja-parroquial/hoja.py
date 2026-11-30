@@ -25,6 +25,8 @@ def cargar_datos(path, datos=None):
     else:
         datos = dict(datos)
     fecha = date.fromisoformat(datos["fecha"])
+    if datos["fecha"] != fecha.isoformat():
+        raise ValueError("La fecha debe tener el formato AAAA-MM-DD.")
     if datos["fecha_referencias"] != fecha.isoformat():
         raise ValueError("Las referencias no corresponden a la fecha de la misa.")
     url = urlparse(datos["url_lecturas"])
@@ -59,7 +61,10 @@ def cargar_datos(path, datos=None):
 
 
 def renderizar(path=ROOT / "datos.json", vista_previa=False, datos=None):
+    contexto = cargar_datos(path, datos)
+    carpeta = ROOT / "historico" / contexto["fecha"]
     return env.get_template("plantilla.html").render(
-        **cargar_datos(path, datos), vista_previa=vista_previa,
-        pdf_disponible=(ROOT / "Hoja_Dominical.pdf").is_file()
+        **contexto, vista_previa=vista_previa,
+        pdf_disponible=(ROOT / "Hoja_Dominical.pdf").is_file(),
+        historico_disponible=(carpeta / "hoja.html").is_file() and (carpeta / "hoja.pdf").is_file(),
     )
