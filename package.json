@@ -1,0 +1,10 @@
+{
+  "name": "navidad-2026",
+  "private": true,
+  "scripts": {
+    "export:docx": "node .github/skills/exportar-guion-navidad/scripts/export-docx.js"
+  },
+  "dependencies": {
+    "docx": "^9.5.1"
+  }
+}
