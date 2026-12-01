@@ -27,6 +27,18 @@ Cada generación guarda una copia histórica en `hoja-parroquial/historico/AAAA-
 
 La vista previa enlaza los archivos históricos de la fecha actual; también están disponibles en `http://127.0.0.1:8001/historico/AAAA-MM-DD/hoja.html` y `.../hoja.pdf`. Se sigue escribiendo el PDF más reciente en `hoja-parroquial/Hoja_Dominical.pdf`, que está ignorado por Git. Puedes indicar `--datos ruta.json` y `--salida ruta.pdf`; el histórico se guarda igualmente. Tras cambiar los datos o la plantilla vuelve a generar el PDF: los enlaces sirven los archivos de la última generación, no se actualizan automáticamente. Antes de imprimir, comprueba los horarios, la legibilidad y el corte de papel.
 
+### Archivo editable para LibreOffice Draw
+
+Para generar además `historico/AAAA-MM-DD/hoja.odg`, instala LibreOffice Draw con su importador de PDF y ejecuta:
+
+```sh
+.venv/bin/python hoja-parroquial/generar.py --odg
+```
+
+El ODG se obtiene importando el PDF en Draw: incluye texto editable, pero este puede quedar dividido en múltiples cuadros y la maquetación puede variar. Compruébalo antes de editar o imprimir; el PDF es la referencia visual. No es un archivo `.pub` de Publisher ni garantiza compatibilidad con Publisher.
+
+El ODG sigue la misma regla del histórico: se sobrescribe al generar de nuevo la fecha. Una vez exista un ODG para una fecha, utiliza `--odg` en las siguientes generaciones de esa fecha para mantenerlo sincronizado; sin LibreOffice o si falla la conversión se comunica el error y no se actualizan los archivos históricos.
+
 ## Personalización
 
 - [datos.json](datos.json) contiene la fecha de la misa, solemnidad, datos de los próximos encuentros, la fuente y el texto de las lecturas. El encabezado y el día de la semana se calculan a partir de `fecha`.

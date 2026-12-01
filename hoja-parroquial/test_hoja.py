@@ -12,7 +12,7 @@ from weasyprint import HTML
 from weasyprint.formatting_structure.boxes import TextBox
 
 from actualizar_referencias import actualizar_datos, extraer_lecturas
-from generar import html_autonomo, main, validar_paginas
+from generar import convertir_a_odg, html_autonomo, main, validar_paginas
 from hoja import ROOT, cargar_datos, renderizar
 from vista_previa import Handler, ThreadingHTTPServer
 
@@ -144,6 +144,47 @@ class HojaTest(unittest.TestCase):
         self.assertNotIn('src="assets/', html)
         self.assertNotIn('url("assets/', html)
 
+    def test_odg_requiere_libreoffice(self):
+        with patch("generar.shutil.which", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "LibreOffice Draw"):
+                convertir_a_odg(b"%PDF-prueba")
+
+    def test_odg_sin_sincronizar_no_sobrescribe_historico(self):
+        self.escribir()
+        historial = Path(self.tmp.name) / "historico"
+        carpeta = historial / self.datos["fecha"]
+        carpeta.mkdir(parents=True)
+        (carpeta / "hoja.odg").write_bytes(b"edicion anterior")
+        (carpeta / "hoja.pdf").write_bytes(b"pdf anterior")
+        with patch("generar.HISTORICO", historial), \
+             patch("generar.actualizar_datos", side_effect=lambda datos, url: datos), \
+             patch.object(sys, "argv", ["generar.py", "--datos", str(self.path)]):
+            with self.assertRaises(SystemExit):
+                main()
+        self.assertEqual((carpeta / "hoja.odg").read_bytes(), b"edicion anterior")
+        self.assertEqual((carpeta / "hoja.pdf").read_bytes(), b"pdf anterior")
+
+    def test_fallo_conversion_odg_no_sobrescribe_historico(self):
+        self.escribir()
+        historial = Path(self.tmp.name) / "historico"
+        carpeta = historial / self.datos["fecha"]
+        carpeta.mkdir(parents=True)
+        (carpeta / "hoja.odg").write_bytes(b"edicion anterior")
+        (carpeta / "hoja.pdf").write_bytes(b"pdf anterior")
+        documento = Mock()
+        documento.write_pdf.return_value = b"%PDF-prueba"
+        with patch("generar.HISTORICO", historial), \
+             patch("generar.actualizar_datos", side_effect=lambda datos, url: datos), \
+             patch("generar.renderizar", return_value="<p>prueba</p>"), \
+             patch("generar.HTML") as pdf, patch("generar.validar_paginas"), \
+             patch("generar.convertir_a_odg", side_effect=RuntimeError("fallo")), \
+             patch.object(sys, "argv", ["generar.py", "--datos", str(self.path), "--odg"]):
+            pdf.return_value.render.return_value = documento
+            with self.assertRaisesRegex(RuntimeError, "fallo"):
+                main()
+        self.assertEqual((carpeta / "hoja.odg").read_bytes(), b"edicion anterior")
+        self.assertEqual((carpeta / "hoja.pdf").read_bytes(), b"pdf anterior")
+
     def test_historico_sobrescribe_solo_la_fecha_seleccionada(self):
         self.escribir()
         historial = Path(self.tmp.name) / "historico"
@@ -191,6 +232,7 @@ class HojaTest(unittest.TestCase):
         carpeta.mkdir(parents=True)
         (carpeta / "hoja.html").write_text("<p>Archivo histórico</p>", encoding="utf-8")
         (carpeta / "hoja.pdf").write_bytes(b"%PDF-prueba")
+        (carpeta / "hoja.odg").write_bytes(b"ODG-prueba")
         server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         thread = threading.Thread(target=server.serve_forever)
         thread.start()
@@ -202,6 +244,9 @@ class HojaTest(unittest.TestCase):
                     self.assertTrue(respuesta.headers["Content-Type"].startswith("text/html"))
                 with urlopen(base + "/historico/2026-12-25/hoja.pdf") as respuesta:
                     self.assertEqual(respuesta.read(), b"%PDF-prueba")
+                with urlopen(base + "/historico/2026-12-25/hoja.odg") as respuesta:
+                    self.assertEqual(respuesta.read(), b"ODG-prueba")
+                    self.assertEqual(respuesta.headers["Content-Type"], "application/vnd.oasis.opendocument.graphics")
                 for ruta in ("/historico/2026-02-30/hoja.pdf", "/historico/2026-12-25/otro.pdf",
                              "/historico/2026-12-25/..%2F..%2Fdatos.json"):
                     with self.assertRaises(HTTPError) as error:

@@ -67,4 +67,5 @@ def renderizar(path=ROOT / "datos.json", vista_previa=False, datos=None):
         **contexto, vista_previa=vista_previa,
         pdf_disponible=(ROOT / "Hoja_Dominical.pdf").is_file(),
         historico_disponible=(carpeta / "hoja.html").is_file() and (carpeta / "hoja.pdf").is_file(),
+        odg_disponible=(carpeta / "hoja.odg").is_file(),
     )

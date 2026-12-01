@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404, "Genera primero el PDF")
                 return
             content_type = "application/pdf"
-        elif match := re.fullmatch(r"/historico/(\d{4}-\d{2}-\d{2})/(hoja\.html|hoja\.pdf)", path):
+        elif match := re.fullmatch(r"/historico/(\d{4}-\d{2}-\d{2})/(hoja\.html|hoja\.pdf|hoja\.odg)", path):
             try:
                 fecha = date.fromisoformat(match[1])
                 if fecha.isoformat() != match[1]:
@@ -37,7 +37,11 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError, FileNotFoundError):
                 self.send_error(404)
                 return
-            content_type = "application/pdf" if match[2].endswith(".pdf") else "text/html; charset=utf-8"
+            content_type = {
+                "hoja.pdf": "application/pdf",
+                "hoja.html": "text/html; charset=utf-8",
+                "hoja.odg": "application/vnd.oasis.opendocument.graphics",
+            }[match[2]]
         elif path.startswith("/assets/") and Path(path).name == path.removeprefix("/assets/"):
             image = ROOT / path.lstrip("/")
             if image.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):

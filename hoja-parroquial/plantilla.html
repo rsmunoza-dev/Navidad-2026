@@ -13,6 +13,7 @@
 <div class="aviso-vista">Vista previa · Comprueba las lecturas, los cantos y los horarios antes de imprimir.
   {% if pdf_disponible %} <a href="/Hoja_Dominical.pdf">Abrir PDF generado</a>{% endif %}
   {% if historico_disponible %} · Histórico de {{ fecha }}: <a href="/historico/{{ fecha }}/hoja.html">HTML</a> · <a href="/historico/{{ fecha }}/hoja.pdf">PDF</a>{% endif %}
+  {% if odg_disponible %} · <a href="/historico/{{ fecha }}/hoja.odg">ODG editable</a>{% endif %}
 </div>
 {% endif %}
 <main>
