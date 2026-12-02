@@ -24,7 +24,7 @@ María acogió la noticia con confianza. Muy pronto, el anuncio llegó también 
 
 **Pastora (Teresa):** “¡Vámos en camino!
 
-#### Salve Reina y Madre (La M)
+#### Salve Reina y Madre (La M) A000Intro #fa la / sol # fa# / mi/la ///   Bambuco
 
 ![Snowflake — Copo de nieve junto a la estrofa «con la nieve fría».](assets/imagen-03.png)
 
@@ -56,7 +56,7 @@ Salve reina y madre, salve dulce amor
 Del jardín del cielo, la más bella flor  
 Del jardín del cielo, la más bella flor
 
-#### Vamos, pastores, vamos (Re m)
+#### Vamos, pastores, vamos (Re m)             re/mi fa# sol/la/sol/sib         bell/malle (02) g(6) 009: celesta
 
 Vamos, pastores, vamos  
 Vamos a Belén  
@@ -108,6 +108,8 @@ La gloria del Edén
 
 ## 2. El camino hacia el portal
 
+### Escenario: Clara, Pilar, Teresa
+
 ### Narración (Santiago)
 
 María y José emprendieron el camino hacia Belén. La ruta era larga y cansada, pero avanzaban con serenidad, acompañados por el sonido de los pasos y la alegría de quienes también se dirigían hacia la ciudad.
@@ -122,7 +124,7 @@ Por montes y valles, pastores y caminantes escucharon la noticia. Algunos corrie
 
 **Pastor (Teresa):** “¡Vamos hacia Belén! Que nadie se quede atrás.”
 
-#### Mi Burrito Sabanero (Sol M)
+#### Mi Burrito Sabanero (Sol M) Arpa: categoría 07 g(7) 047   Intro: sol/mi do/mi sol / re /si//sol si re do/ la. E: pandereta
 
 ![Donkey — Burrito junto a «Mi Burrito Sabanero».](assets/imagen-07.png)
 
@@ -154,7 +156,7 @@ Si me ven, si me ven, voy camino de Belén
 Si me ven, si me ven, voy camino de Belén  
 Si me ven, si me ven, voy camino de Belén  
 
-#### Zagalillos del valle (Re m)
+#### Zagalillos del valle (Re m) Cat 02 Bell Malle g(6) 013 Marimba Intro corta. Rápido 3/4
 
 Zagalillos del valle, venid;  
 pastorcitos del monte, llegad.  
@@ -181,7 +183,7 @@ pastorcitos del monte, llegad.
 La esperanza de un Dios prometido  
 ya vendrá, ya vendrá, ya vendrá (bis).
 
-#### Hacia Belén va una burra (Vals, Re M)
+#### Hacia Belén va una burra (Vals, Re M) fa# sol/la/mi/fa# 02 bell/malle g(4) 115 steel drums. rapido
 
 ![Cup — Taza de chocolate junto a la estrofa de la chocolatera.](assets/imagen-08.png)
 
@@ -228,6 +230,8 @@ que los calzoncillos los están royendo. (bis)
 
 ## 3. El nacimiento en Nochebuena
 
+### Escenario: Clara, Pilar, Laura
+
 ### Narración (Santiago)
 
 Al llegar a Belén, las puertas estaban cerradas y no había sitio para ellos. Finalmente encontraron refugio en un humilde establo. Allí, en medio de la noche y del silencio, nació Jesús.
@@ -242,7 +246,7 @@ María lo envolvió con ternura y José preparó el pesebre. La oscuridad se lle
 
 **Ángel (Laura):** “¡Gloria a Dios! Ha nacido el Salvador; que haya paz en la tierra.”
 
-#### Campana sobre campana (Re M)
+#### Campana sobre campana (Re M) Marcha categoría 2 Bell/malle g(5) 099 crystal g(5) tubular bells
 
 ![Bells — Campanas junto a «Campana sobre campana».](assets/imagen-10.png)
 
@@ -277,7 +281,7 @@ Belén, campanas de Belén,
 que los ángeles tocan,  
 ¿qué nueva me traéis?
 
-#### Los peces en el río (Re m)
+#### Los peces en el río (Re m) re mi fa fa fa fa fa sol la la la la. Rápido.
 
 ![Woman — La Virgen peinándose junto a la primera estrofa.](assets/imagen-11.png)
 
@@ -311,6 +315,8 @@ por ver a Dios nacer. (bis)
 
 ## 4. La adoración y la fiesta en el pesebre
 
+### Escenario: Clara, Pilar, Teresa, Samuel
+
 ### Narración (Santiago)
 
 La noticia corrió por los campos. Los pastores llegaron al portal con sus familias, sus instrumentos y pequeñas ofrendas. Nadie traía grandes riquezas, pero todos ofrecían lo mejor que tenían: su alegría, su trabajo y su cariño.
@@ -331,7 +337,7 @@ El establo se convirtió en una fiesta. Los mayores cantaban, los niños se acer
 
 **Niño (Samuel):** “Yo te regalo mi canción para que nunca te falte alegría.”
 
-#### El tamborilero (Do M)
+#### El tamborilero (Do M). der octaveando do// re im/ mi  mi  fa fa mi. Izq. Oct. Do -> do -> bajos
 
 ![Drum — Tambor junto a «El tamborilero».](assets/imagen-16.png)
 
@@ -361,7 +367,7 @@ Ropoponpon, ropoponpon
 Cuando Dios me vio tocando ante él  
 Me sonrió
 
-#### Tutaina (Vals, Do M)
+#### Tutaina (Vals, Do M) rápido. Cat 05 brass g (9) 060: muted trumped int sol do/ do do re mi fa //// fa… bateria igual zagalillos y hacia belen
 
 Tutaina tuturuma  
 Tutaina tuturumaina  
@@ -400,7 +406,7 @@ Tutaina tuturumaina
 Tutaina tuturuma turuma  
 Tutaina tuturumaina
 
-#### Antón Tiruriru (Do M)
+#### Antón Tiruriru (Do M) intro: = tutaina. Cat 05(brass) g(9) 060; muted tromped. + lento tutaina
 
 Antón tiruliruliru,  
 Antón tirulirurá;  
@@ -441,6 +447,8 @@ vamos a adorar.
 
 ## 5. El descanso del Niño
 
+### Escenario: Clara, Pilar, Samuel
+
 ### Narración (Santiago)
 
 Después de las visitas y los cantos, la noche volvió a quedar en calma. María arrulló al Niño, mientras José cuidaba el fuego y los visitantes hablaban en voz baja para no despertarlo.
@@ -457,7 +465,7 @@ Un niño que no tenía ningún regalo valioso se acercó con timidez. Solo lleva
 
 ![Heart — Corazón junto al diálogo sobre ofrecer con amor.](assets/imagen-19.png)
 
-#### A la nanita nana (La m)
+#### A la nanita nana (La m) A000
 
 A la nanita nana, nanita nana, nanita ea;  
 mi Jesús tiene sueño, bendito sea, bendito sea. (bis)  
@@ -488,6 +496,8 @@ mi Jesús tiene sueño, bendito sea, bendito sea. (bis)
 
 ## 6. La llegada de los Reyes Magos
 
+### Escenario: Clara, Pilar, Samuel, Laura, Elena
+
 ### Narración (Santiago)
 
 Lejos de Belén, unos sabios vieron una estrella diferente. Comprendieron que anunciaba el nacimiento de un rey y emprendieron un largo viaje. La estrella los guió hasta el lugar donde estaba Jesús.
@@ -502,7 +512,7 @@ Melchor, Gaspar y Baltasar se arrodillaron ante el Niño y ofrecieron oro, incie
 
 **Baltasar (Laura):** “Te ofrecemos mirra y nuestro corazón, porque eres hombre.”
 
-#### Los Reyes Magos (Do M)
+#### Los Reyes Magos (Do M). Batería alabanza. Bateria: Intro como dan don din. Gospel rápido. Cat 01 organ Son C 069 jazz organ.
 
 ![Kings — Reyes Magos junto a la canción «Los Reyes Magos».](assets/imagen-20.png)
 
@@ -550,7 +560,7 @@ Dan don dan din don
 
 Dan don dan din don
 
-#### Noche de paz (Sol M)
+#### Noche de paz (Sol M) 03:22:59 vals/batería. Cat 02 bell/malle u-A033 ensemble bells
 
 Noche de paz, noche de amor  
 Todo duerme alrededor  

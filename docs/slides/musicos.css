@@ -1,0 +1,16 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101827; color: #fff7e8; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { position: sticky; top: 0; z-index: 1; background: #17243b; padding: .8rem 1.3rem; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; justify-content: space-between; border-bottom: 2px solid #d5a74a; }
+#status { color: #f3cb7c; }
+main { max-width: 1050px; margin: auto; padding: 1rem 1.5rem 4rem; }
+h1 { color: #f3cb7c; font-size: clamp(1.7rem, 4vw, 2.7rem); margin: .4rem 0 1rem; }
+h2 { color: #a7d6e8; font-size: 1.2rem; margin: 1.2rem 0 .45rem; }
+p { line-height: 1.48; margin: .5rem 0; }
+.cue { border-left: 4px solid #d5a74a; background: #1b2b42; padding: .6rem 1rem; margin: 1rem 0; }
+.cast { color: #c9e8d3; }
+.lyrics { font-size: clamp(1.1rem, 3vw, 1.65rem); line-height: 1.3; }
+.lyric-line { display: flex; align-items: center; gap: .5rem; min-height: 1.3em; }
+.lyric-line img { max-width: 3em; max-height: 2.4em; object-fit: contain; }
+.part { color: #f3cb7c; font-weight: bold; }
+.number { color: #b6c8dc; }

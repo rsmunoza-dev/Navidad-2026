@@ -295,6 +295,7 @@
   <span id="pageno">1 / 56</span>
   <button id="next" title="Siguiente (&#8594;)">&#8250;</button>
   <button id="fs" title="Pantalla completa (F)">&#9974;&#xFE0E;</button>
+  <span id="sync-status" role="status">Conectando músicos</span>
 </div>
 
 <script>
@@ -608,6 +609,7 @@ const GEO={"land":[[[178.12,-17.51],[178.37,-17.34],[178.72,-17.63],[178.55,-18.
   });
 })();
 </script>
+<script src="sync-publico.js"></script>
 <script>
 (() => {
   const deck = document.getElementById('deck');
@@ -622,6 +624,7 @@ const GEO={"land":[[[178.12,-17.51],[178.37,-17.34],[178.72,-17.63],[178.55,-18.
     slides.forEach((s, k) => s.classList.toggle('current', k === cur));
     window.dispatchEvent(new CustomEvent('slidechange', { detail: slides[cur] }));
     document.getElementById('pageno').textContent = `${cur + 1} / ${slides.length}`;
+    window.publishMusicianSlide(cur + 1);
     try { history.replaceState(null, '', `#${cur + 1}`); } catch (e) { /* file:// in some browsers */ }
   }
   document.getElementById('prev').addEventListener('click', () => show(cur - 1));
