@@ -554,7 +554,7 @@ const GEO={"land":[[[178.12,-17.51],[178.37,-17.34],[178.72,-17.63],[178.55,-18.
     if (y > 0) label(ctx, 'ALEMANIA', ...v.proj(10.3, 51.6).slice(0, 2), 64, '#fff', y * .9);
   }
 
-  // slide 5: viaje en coche Regensburg -> Frankfurt
+  // slide 5: viaje en furgoneta con caravana Regensburg -> Frankfurt
   const ROUTE = [[12.10, 49.01], [11.60, 49.15], [11.08, 49.45], [10.60, 49.60], [9.95, 49.79], [9.50, 49.92], [9.15, 49.97], [8.68, 50.11]];
   const segs = ROUTE.slice(1).map((q, i) => Math.hypot(q[0] - ROUTE[i][0], (q[1] - ROUTE[i][1]) * 1.5));
   const total = segs.reduce((x, y) => x + y, 0);
@@ -566,17 +566,36 @@ const GEO={"land":[[[178.12,-17.51],[178.37,-17.34],[178.72,-17.63],[178.55,-18.
   };
   function car(ctx, x, y, ang, sc) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sc, sc); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 8;
-    ctx.fillStyle = '#d6382b'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.roundRect(-26, -13, 52, 26, 8); ctx.fill(); ctx.stroke();
-    ctx.shadowBlur = 0; ctx.fillStyle = '#bfe3ff'; ctx.beginPath(); ctx.roundRect(-8, -9, 18, 18, 4); ctx.fill();
-    ctx.fillStyle = '#ffe9a0'; ctx.fillRect(23, -10, 4, 6); ctx.fillRect(23, 4, 4, 6);
-    ctx.fillStyle = '#111'; for (const [a, b] of [[-17, -15], [13, -15], [-17, 15], [13, 15]]) ctx.fillRect(a - 6, b - 3, 12, 6);
+
+    // Caravana remolcada, dibujada detrás de la furgoneta.
+    ctx.save(); ctx.scale(1, -1);
+    ctx.strokeStyle = '#f4ead2'; ctx.lineWidth = 2.5;
+    ctx.fillStyle = '#d9c79f'; ctx.beginPath(); ctx.roundRect(-82, -20, 48, 40, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ee6b5c'; ctx.fillRect(-82, -5, 48, 7);
+    ctx.fillStyle = '#bfe3ff'; ctx.strokeStyle = '#6a6a66'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(-75, -13, 14, 12, 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-57, -13, 14, 12, 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7a5638'; ctx.fillRect(-48, 3, 8, 13);
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(-68, 20, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-48, 20, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Barra de enganche.
+    ctx.strokeStyle = '#777'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(-26, 0); ctx.stroke();
+
+    // Furgoneta roja con cabina elevada.
+    ctx.shadowBlur = 8; ctx.fillStyle = '#d6382b'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(-26, -17, 52, 34, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#bfe3ff'; ctx.beginPath(); ctx.roundRect(-8, -12, 20, 24, 4); ctx.fill();
+    ctx.fillStyle = '#ffe9a0'; ctx.fillRect(23, -12, 4, 7); ctx.fillRect(23, 5, 4, 7);
+    ctx.fillStyle = '#111';
+    for (const [a, b] of [[-17, -19], [15, -19], [-17, 19], [15, 19]]) ctx.fillRect(a - 7, b - 3, 14, 6);
     ctx.restore();
   }
   function frame5(ctx, t) {
     const z = ease(t / 2), f = s4(99), c = mid(REG, [8.68, 50.11]);
     const v = draw(ctx, { lon: lerp(f.lon, c[0], z), lat: lerp(f.lat, c[1], z), R: logLerp(f.R, 14000, z), mode: 'flight', ts: t });
-    title(ctx, 'Regensburg → Frankfurt', 'En coche por la autopista', ease((t - 1.5) / 1.2));
+    title(ctx, 'Regensburg → Frankfurt', 'En furgoneta con caravana por la autopista', ease((t - 1.5) / 1.2));
     const p = ease((t - 2) / 7), N = 60, pts = [];
     for (let i = 0; i <= N; i++) pts.push(v.proj(...routeAt(i / N)));
     ctx.save(); ctx.lineJoin = ctx.lineCap = 'round';
