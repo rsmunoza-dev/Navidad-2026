@@ -616,3 +616,174 @@ I wanna wish you a merry Christmas
 I wanna wish you a merry Christmas
 
 From the bottom of my heart
+
+#### Muy Colombiano
+
+Oiga, amigo, sírvame un trago  
+Y después me deja escuchar  
+Un pasillo bien colombiano  
+Un bambuco pa recordar
+
+No me pongan música de esa  
+En idiomas que yo no sé  
+Si es tan bello lo de mi tierra  
+Lo demás yo no sé pa qué (bis)
+
+(intro)
+
+Si uno está bien enamorao  
+Qué bonito es poder oír  
+Un pasillo bien surrungiao  
+Un bambuco que haga sentir
+
+Y que digan que estoy pasao  
+Lo que piensen, ¿qué más me da?  
+No me apena ser colombiano  
+Yo no soy como los demás
+
+(intro)
+
+Oiga, amigo, sirva otra tanda  
+Y sigamos oyendo más  
+Esta música colombiana  
+Que lo nuestro no ha de pasar
+
+No me pongan música de esa  
+En idiomas que yo no sé  
+Si es tan bello lo de mi tierra  
+Lo demás yo no sé pa qué
+
+Cuando voy a un país extraño  
+Y preguntan de dónde soy  
+"Colombiano, muy colombiano"  
+Les contesto con emoción
+
+No permito que nada malo  
+Diga nadie de mi país  
+Es mi orgullo ser colombiano  
+Y me siento muy bien así
+
+Es mi orgullo ser colombiano  
+Y me siento muy bien así
+
+#### El pescador
+
+Va subiendo la corriente  
+Con chinchorro y atarraya  
+La canoa de bareque  
+Para llegar a la playa
+
+(El pescador) habla con la Luna  
+(El pescador) habla con la playa  
+(El pescador) no tiene fortuna  
+Solo su atarraya (bis dos veces más)
+
+Regresan los pescadores  
+Con su carga pa' vender  
+Al puerto de sus amores  
+Donde tienen su querer (bis)
+
+(El pescador) habla con la Luna  
+(El pescador) habla con la playa  
+(El pescador) no tiene fortuna  
+Solo su atarraya (bis)
+
+¡Úpaje! Presentación del equipo, el coro, los instrumentos
+
+Regresan los pescadores  
+Con su carga pa' vender  
+Al puerto de sus amores  
+Donde tienen su querer
+
+El pescador…. (Bis 5 veces más)
+
+#### Colombia tierra querida
+
+Colombia, tierra querida, himno de fe y armonía  
+Cantemos, cantemos todos, grito de paz y alegría  
+Vivemos, siempre vivemos a nuestra patria querida  
+Su suelo es una oración y es un canto de la vida  
+Su suelo es una oración y es un canto de la vida
+
+Cantando, cantando yo viviré  
+Colombia, tierra querida  
+cantando, cantando yo viviré  
+Colombia, tierra querida
+
+Colombia, te hiciste grande con el furor de tu gloria  
+La América toda canta la floración de tu historia  
+Vivemos, siempre vivemos a nuestra patria querida  
+Su suelo es una oración y es un canto de la vida  
+Su suelo es una oración y es un canto de la vida
+
+Cantando, cantando yo viviré  
+Colombia, tierra querida  
+cantando, cantando yo viviré  
+Colombia, tierra querida
+
+#### La Montera
+
+Más Oscura que la noche  
+Es la tierra de mi vereda  
+Más clara que la mañana  
+Es el agua de mi parcela
+
+Es más bello el paisaje  
+Más fresca la sementera  
+Y es más linda tu cara  
+Enmarcada en la montera
+
+Levántate de mañana  
+Vamos a recoger cosecha  
+Levántate de madrugada  
+Que el camino es largo y aprieta
+
+Vamos a recoger  
+La cosecha que esta en la siembra  
+Aguántate mi yegua  
+Como se aguanta mi tierra
+
+Tenemos cerca de piedra  
+Pies de madera  
+Caminos de polvo  
+Con cerros de primavera
+
+Tenemos cerca de piedra  
+Pies de madera  
+Caminos de polvo  
+Con cerros de primavera
+
+Si me llegara a morir  
+Le dejo el cuerpo a mi tierra  
+La esperanza pa' mis hijos  
+Y el recuerdo a mi vereda
+
+Me cuidan bien la vieja  
+También mi sementera  
+Ensillo y me voy de aquí  
+Y el que se queda se queda
+
+#### La Piragüa
+
+Me contaron los abuelos que hace tiempo  
+Navegaba en el Cesar una piragua  
+Que partía del Banco viejo puerto  
+A las playas de amor en Chimichagua
+
+Capoteando el vendaval se estremecía  
+E impasible desafiaba la tormenta  
+Y un ejército de estrellas la seguía  
+Tachonando-la de luz y de leyenda
+
+Era la piragua de Guillermo Cubillos  
+Era la piragua, era la piragua
+
+Doce bogas con la piel color majagua  
+Y con ellos el temible Pedro Albundia  
+En las noches a los remos le arrancaban  
+Un melódico rugir de hermosa cumbia
+
+Doce sombras, ahora viejos ya no reman  
+Ya no cruje el maderamen en el agua  
+Solo quedan los recuerdos en la arena  
+Donde yace dormitando la piragua

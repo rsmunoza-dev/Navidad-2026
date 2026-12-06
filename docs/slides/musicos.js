@@ -17,6 +17,11 @@
     { ids: ['s46', 's47', 's48'], title: 'A la nanita nana' },
     { ids: ['s51', 's52', 's53', 's54', 's55'], title: 'Los Reyes Magos' },
     { ids: ['s25', 's26', 's27'], title: 'Noche de paz' },
+    { ids: ['s57', 's58', 's59', 's60', 's61'], title: 'Muy Colombiano' },
+    { ids: ['s62', 's63', 's64'], title: 'El pescador' },
+    { ids: ['s65', 's66'], title: 'Colombia tierra querida' },
+    { ids: ['s67', 's68', 's69', 's70'], title: 'La Montera' },
+    { ids: ['s71', 's72', 's73'], title: 'La Piragüa' },
   ];
   const decorations = [
     { title: 'Salve Reina y Madre', phrase: 'nieve fría', image: 3, alt: 'Copo de nieve' },
